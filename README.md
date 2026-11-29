@@ -25,3 +25,28 @@
 | [Процесс работы](docs/01-planning/process.md) | Kanban, колонки доски, WIP-лимиты, DoR и DoD |
 
 Исходные CSV, результаты запусков и рисунок находятся в [docs/01-planning](docs/01-planning). Скрипты находятся в [scripts](scripts).
+
+## Лабораторная работа 2
+
+Настроены GitHub Flow, контейнеризация и CI. Реализованы три истории MVP
+отдельными pull request с самопроверкой после суток.
+
+| Материал | Содержание |
+| --- | --- |
+| [Правила ветвления и ревью](docs/02-pipeline/branching.md) | Ветки, коммиты, размер PR и порядок слияния |
+| [Отчёт об оптимизации CI](docs/02-pipeline/ci-optimization.md) | Базовая линия, три эксперимента, медианы и выводы |
+| [Диаграмма измерений](docs/02-pipeline/ci-comparison.svg) | Сравнение длительности задачи CI и всего запуска |
+| [GitHub Actions](.github/workflows/ci.yml) | Проверки на PR и push в master |
+| [Шаблон PR](.github/PULL_REQUEST_TEMPLATE.md) | Описание, проверка и самопроверка |
+| [CODEOWNERS](.github/CODEOWNERS) | Ответственный за код |
+| [Dockerfile](Dockerfile) и [Compose](docker-compose.yml) | Многоэтапная сборка PHP и Vite, приложение и PostgreSQL |
+
+### Реализованные истории
+
+| История | Результат | Слитый PR |
+| --- | --- | --- |
+| US-02: просмотр врачей | Каталог, специальности, пустое состояние и переход к странице врача | [#16](https://github.com/Knojeks/specialist-booking-service/pull/16) |
+| US-01: доступ к личному кабинету | Регистрация, письмо, вход, выход и защищённый кабинет | [#17](https://github.com/Knojeks/specialist-booking-service/pull/17) |
+| US-06: подготовка расписания | Администратор добавляет будущие 30-минутные слоты; пересечения запрещены | [#18](https://github.com/Knojeks/specialist-booking-service/pull/18) |
+
+
