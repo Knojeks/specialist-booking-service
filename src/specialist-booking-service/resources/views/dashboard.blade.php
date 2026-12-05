@@ -23,6 +23,13 @@
             <dd>{{ auth()->user()->email }}</dd>
         </dl>
 
+        <div class="field">
+            <a class="button button-full button-secondary"
+               href="{{ route('my-appointments.index') }}">
+                Мои записи
+            </a>
+        </div>
+
         <form method="POST" action="{{ route('logout') }}">
             @csrf
 
