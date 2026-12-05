@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AppointmentSlotController;
+use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\DoctorScheduleController;
@@ -52,3 +53,15 @@ Route::middleware(['auth', 'admin'])
             'store',
         ])->name('appointment-slots.store');
     });
+
+Route::middleware('auth')->group(function () {
+    Route::get('/slots/{slot}/book', [
+        AppointmentController::class,
+        'create',
+    ])->name('appointments.create');
+
+    Route::post('/slots/{slot}/book', [
+        AppointmentController::class,
+        'store',
+    ])->name('appointments.store');
+});
