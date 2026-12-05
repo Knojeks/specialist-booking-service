@@ -232,3 +232,13 @@ select[aria-invalid="true"] {
 .doctor-card .button {
     margin-top: auto;
 }
+
+.button-secondary {
+    background: #edf4ff;
+    color: #245dcc;
+    border: 1px solid #c5d7f5;
+}
+
+.button-secondary:hover {
+    background: #dce9ff;
+}

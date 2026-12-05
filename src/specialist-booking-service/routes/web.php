@@ -5,6 +5,7 @@ use App\Http\Controllers\AppointmentController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\DoctorController;
 use App\Http\Controllers\DoctorScheduleController;
+use App\Http\Controllers\MyAppointmentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -65,3 +66,23 @@ Route::middleware('auth')->group(function () {
         'store',
     ])->name('appointments.store');
 });
+
+Route::middleware('auth')
+    ->prefix('my-appointments')
+    ->name('my-appointments.')
+    ->group(function () {
+        Route::get('/', [
+            MyAppointmentController::class,
+            'index',
+        ])->name('index');
+
+        Route::get('/{appointment}', [
+            MyAppointmentController::class,
+            'show',
+        ])->name('show');
+
+        Route::post('/{appointment}/cancel', [
+            MyAppointmentController::class,
+            'cancel',
+        ])->name('cancel');
+    });
