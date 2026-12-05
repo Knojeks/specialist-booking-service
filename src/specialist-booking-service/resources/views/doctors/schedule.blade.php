@@ -13,8 +13,38 @@
         <h1 id="schedule-title">{{ $doctor->name }}</h1>
         <p class="subtitle">{{ $doctor->specialty }}</p>
 
-        <div class="notice" role="status">
-            Просмотр свободного времени пока не реализован.
-        </div>
+        <form method="GET"
+              action="{{ route('doctors.schedule', ['doctor' => $doctor->id]) }}">
+            <x-form-field
+                name="date"
+                label="Дата приёма"
+                type="date"
+                :value="$selectedDate"
+                :min="$today"
+                max="9999-12-31"
+                required
+            />
+
+            <button class="button button-full" type="submit">
+                Показать время
+            </button>
+        </form>
+
+        <p class="subtitle" style="margin-top: 24px;">
+            Время указано по Саратову. Приём длится 30 минут.
+        </p>
+
+        @forelse ($slots as $slot)
+            <div class="notice">
+                {{ $slot->starts_at->setTimezone('Europe/Saratov')->format('H:i') }}
+                —
+                {{ $slot->ends_at->setTimezone('Europe/Saratov')->format('H:i') }}
+            </div>
+        @empty
+            <div class="notice" role="status">
+                На выбранную дату свободного времени нет.
+                Выберите другую дату.
+            </div>
+        @endforelse
     </section>
 @endsection
