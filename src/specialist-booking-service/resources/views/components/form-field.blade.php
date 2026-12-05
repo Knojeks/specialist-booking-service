@@ -2,8 +2,8 @@
     'name',
     'label',
     'type' => 'text',
+    'value' => '',
 ])
-
 <div class="field">
     <label for="{{ $name }}">{{ $label }}</label>
 
@@ -12,7 +12,7 @@
         name="{{ $name }}"
         type="{{ $type }}"
         @if ($type !== 'password')
-            value="{{ old($name) }}"
+            value="{{ old($name, $value) }}"
         @endif
         @error($name)
         aria-invalid="true"
