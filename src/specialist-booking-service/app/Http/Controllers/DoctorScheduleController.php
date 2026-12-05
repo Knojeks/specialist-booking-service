@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\AppointmentSlot;
 use App\Models\Doctor;
 use Carbon\CarbonImmutable;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -30,6 +31,9 @@ class DoctorScheduleController extends Controller
             ->where('starts_at', '>=', $dayStart->utc())
             ->where('starts_at', '<', $dayStart->addDay()->utc())
             ->where('starts_at', '>', CarbonImmutable::now('UTC'))
+            ->whereDoesntHave('appointments', function (Builder $query): void {
+                $query->whereNull('cancelled_at');
+            })
             ->orderBy('starts_at')
             ->get();
 

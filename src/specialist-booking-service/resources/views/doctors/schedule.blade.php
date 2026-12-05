@@ -13,6 +13,12 @@
         <h1 id="schedule-title">{{ $doctor->name }}</h1>
         <p class="subtitle">{{ $doctor->specialty }}</p>
 
+        @if (session('status'))
+            <div class="notice" role="status">
+                {{ session('status') }}
+            </div>
+        @endif
+
         <form method="GET"
               action="{{ route('doctors.schedule', ['doctor' => $doctor->id]) }}">
             <x-form-field
@@ -36,9 +42,16 @@
 
         @forelse ($slots as $slot)
             <div class="notice">
-                {{ $slot->starts_at->setTimezone('Europe/Saratov')->format('H:i') }}
-                —
-                {{ $slot->ends_at->setTimezone('Europe/Saratov')->format('H:i') }}
+                <p>
+                    {{ $slot->starts_at->setTimezone('Europe/Saratov')->format('H:i') }}
+                    —
+                    {{ $slot->ends_at->setTimezone('Europe/Saratov')->format('H:i') }}
+                </p>
+
+                <a class="button"
+                   href="{{ route('appointments.create', ['slot' => $slot->id]) }}">
+                    Записаться
+                </a>
             </div>
         @empty
             <div class="notice" role="status">
