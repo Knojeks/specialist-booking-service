@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
 use App\Notifications\AppointmentCancelledNotification;
+use App\Rules\AppointmentCancellationRule;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -35,8 +36,11 @@ class MyAppointmentController extends Controller
         ]);
     }
 
-    public function show(Request $request, Appointment $appointment): View
-    {
+    public function show(
+        Request $request,
+        Appointment $appointment,
+        AppointmentCancellationRule $rule,
+    ): View {
         abort_unless(
             (int) $appointment->user_id === (int) $request->user()->id,
             403,
@@ -46,21 +50,25 @@ class MyAppointmentController extends Controller
 
         return view('appointments.show', [
             'appointment' => $appointment,
-            'canCancel' => $appointment->cancelled_at === null
-                && $appointment->slot->starts_at->isFuture(),
+            'canCancel' => $rule->error(
+                $appointment->cancelled_at,
+                $appointment->slot->starts_at,
+                now(),
+            ) === null,
         ]);
     }
 
     public function cancel(
         Request $request,
         Appointment $appointment,
+        AppointmentCancellationRule $rule,
     ): RedirectResponse {
         abort_unless(
             (int) $appointment->user_id === (int) $request->user()->id,
             403,
         );
 
-        DB::transaction(function () use ($appointment): void {
+        DB::transaction(function () use ($appointment, $rule): void {
             $slot = AppointmentSlot::query()
                 ->lockForUpdate()
                 ->findOrFail($appointment->appointment_slot_id);
@@ -69,15 +77,15 @@ class MyAppointmentController extends Controller
                 ->lockForUpdate()
                 ->findOrFail($appointment->id);
 
-            if ($lockedAppointment->cancelled_at !== null) {
-                throw ValidationException::withMessages([
-                    'appointment' => 'Эта запись уже отменена.',
-                ]);
-            }
+            $error = $rule->error(
+                $lockedAppointment->cancelled_at,
+                $slot->starts_at,
+                now(),
+            );
 
-            if (! $slot->starts_at->isFuture()) {
+            if ($error !== null) {
                 throw ValidationException::withMessages([
-                    'appointment' => 'Нельзя отменить приём, который уже начался.',
+                    'appointment' => $error,
                 ]);
             }
 
