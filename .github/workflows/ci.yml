@@ -81,7 +81,7 @@ jobs:
 
       - name: Run tests with coverage
         run: |
-          php artisan test --coverage \
+          php artisan test --coverage --min=70 \
             --coverage-clover=coverage/clover.xml \
             --coverage-html=coverage/html
 
