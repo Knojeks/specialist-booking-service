@@ -2,9 +2,13 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
+/**
+ * @property CarbonImmutable|null $cancelled_at
+ */
 class Appointment extends Model
 {
     protected $fillable = [
@@ -13,6 +17,9 @@ class Appointment extends Model
         'cancelled_at',
     ];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [
@@ -25,6 +32,9 @@ class Appointment extends Model
         return $this->belongsTo(User::class);
     }
 
+    /**
+     * @return BelongsTo<AppointmentSlot, $this>
+     */
     public function slot(): BelongsTo
     {
         return $this->belongsTo(

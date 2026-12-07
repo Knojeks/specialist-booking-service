@@ -89,7 +89,7 @@ class MyAppointmentController extends Controller
                 ]);
             }
 
-            $lockedAppointment->cancelled_at = now();
+            $lockedAppointment->cancelled_at = now()->toImmutable();
             $lockedAppointment->save();
         });
 
