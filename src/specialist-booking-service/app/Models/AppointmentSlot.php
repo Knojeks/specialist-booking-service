@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Carbon\CarbonImmutable;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/**
+ * @property CarbonImmutable $starts_at
+ * @property CarbonImmutable $ends_at
+ */
 class AppointmentSlot extends Model
 {
     protected $fillable = [
@@ -14,6 +19,9 @@ class AppointmentSlot extends Model
         'ends_at',
     ];
 
+    /**
+     * @return array<string, string>
+     */
     protected function casts(): array
     {
         return [
@@ -22,6 +30,9 @@ class AppointmentSlot extends Model
         ];
     }
 
+    /**
+     * @return BelongsTo<Doctor, $this>
+     */
     public function doctor(): BelongsTo
     {
         return $this->belongsTo(Doctor::class);

@@ -68,6 +68,23 @@ jobs:
       - name: Check code formatting
         run: vendor/bin/pint --test
 
+      - name: Static analysis
+        run: php vendor/bin/phpstan analyse --memory-limit=1G
+
+      - name: Check code complexity
+        run: php vendor/bin/phpmd analyze app --format text --ruleset phpmd.xml
+
+      - name: Audit Composer dependencies
+        run: composer audit
+
+      - name: Scan PHP code security
+        run: |
+          docker run --rm \
+            -v "$PWD:/src:ro" \
+            -w /src \
+            semgrep/semgrep@sha256:0c8dfa7aa1ca8c50233ec9110e8cd88d139dedd603d56507493f74c6f4b3e062 \
+            semgrep scan --config p/php --metrics=off --error app
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -75,6 +92,9 @@ jobs:
 
       - name: Install frontend dependencies
         run: npm ci
+
+      - name: Check code duplication
+        run: npx --no-install jscpd app --config .jscpd.json
 
       - name: Build frontend assets
         run: npm run build
