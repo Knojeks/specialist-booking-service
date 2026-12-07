@@ -100,3 +100,27 @@ php vendor/bin/pdepend --summary-xml=reports/pdepend-summary.xml app
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File docs/03-quality/plot-hotspots.ps1
 ```
+
+## Рефакторинг #36: правило доступности слота
+
+Проверки времени начала и занятости слота выделены
+в SlotAvailabilityRule и используются в create() и store().
+При сохранении проверка остаётся внутри транзакции
+после блокировки слота.
+
+| Метрика CCN2 | До | После |
+|---|---:|---:|
+| AppointmentController::create() | 4 | 2 |
+| AppointmentController::store() | 5 | 4 |
+| AppointmentController, сумма | 9 | 6 |
+| SlotAvailabilityRule::error() | — | 3 |
+| Весь app, сумма | 48 | 48 |
+
+Контроллер стал проще, общая сложность приложения сохранилась.
+Добавлены 5 модульных тестов правила.
+Все 38 тестов проходят, выполнено 189 проверок.
+Larastan и PHPMD — без замечаний.
+
+Дублирование jscpd: 2,11% → 2,06%.
+Количество повторяющихся строк осталось равным 16;
+процент снизился из-за увеличения общего объёма кода.

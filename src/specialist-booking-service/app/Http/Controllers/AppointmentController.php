@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
 use App\Notifications\AppointmentBookedNotification;
+use App\Rules\SlotAvailabilityRule;
 use Illuminate\Database\UniqueConstraintViolationException;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,15 +15,13 @@ use Illuminate\View\View;
 
 class AppointmentController extends Controller
 {
-    public function create(AppointmentSlot $slot): View|RedirectResponse
+    public function create(AppointmentSlot $slot, SlotAvailabilityRule $rule): View|RedirectResponse
     {
-        $message = null;
-
-        if (! $slot->starts_at->isFuture()) {
-            $message = 'Время этого приёма уже наступило.';
-        } elseif ($slot->appointments()->whereNull('cancelled_at')->exists()) {
-            $message = 'Это время уже занято. Выберите другой слот.';
-        }
+        $message = $rule->error(
+            $slot->starts_at,
+            $slot->appointments()->whereNull('cancelled_at')->exists(),
+            now(),
+        );
 
         if ($message !== null) {
             return redirect()
@@ -40,25 +39,23 @@ class AppointmentController extends Controller
         ]);
     }
 
-    public function store(
-        Request $request,
-        AppointmentSlot $slot,
-    ): RedirectResponse {
+    public function store(Request $request, AppointmentSlot $slot, SlotAvailabilityRule $rule): RedirectResponse
+    {
         try {
-            $appointment = DB::transaction(function () use ($request, $slot): Appointment {
+            $appointment = DB::transaction(function () use ($request, $slot, $rule): Appointment {
                 $lockedSlot = AppointmentSlot::query()
                     ->lockForUpdate()
                     ->findOrFail($slot->id);
 
-                if (! $lockedSlot->starts_at->isFuture()) {
-                    throw ValidationException::withMessages([
-                        'slot' => 'Время этого приёма уже наступило.',
-                    ]);
-                }
+                $error = $rule->error(
+                    $lockedSlot->starts_at,
+                    $lockedSlot->appointments()->whereNull('cancelled_at')->exists(),
+                    now(),
+                );
 
-                if ($lockedSlot->appointments()->whereNull('cancelled_at')->exists()) {
+                if ($error !== null) {
                     throw ValidationException::withMessages([
-                        'slot' => 'Это время уже занято. Выберите другой слот.',
+                        'slot' => $error,
                     ]);
                 }
 
