@@ -1,0 +1,162 @@
+﻿[
+    {
+        "status":  200,
+        "autoload_ms":  0.687,
+        "bootstrap_ms":  5.375,
+        "connect_ms":  6.32,
+        "handle_ms":  13.029,
+        "sql_count":  5,
+        "sql_ms":  6.02,
+        "queries":  [
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  1.09
+                        },
+                        {
+                            "sql":  "select * from \"doctors\" where \"id\" = ? limit 1",
+                            "ms":  0.61
+                        },
+                        {
+                            "sql":  "select * from \"appointment_slots\" where \"doctor_id\" = ? and \"starts_at\" \u003e= ? and \"starts_at\" \u003c ? and \"starts_at\" \u003e ? and not exists (select * from \"appointments\" where \"appointment_slots\".\"id\" = \"appointments\".\"appointment_slot_id\" and \"cancelled_at\" is null) order by \"starts_at\" asc",
+                            "ms":  1.09
+                        },
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  0.47
+                        },
+                        {
+                            "sql":  "insert into \"sessions\" (\"payload\", \"last_activity\", \"user_id\", \"ip_address\", \"user_agent\", \"id\") values (?, ?, ?, ?, ?, ?)",
+                            "ms":  2.76
+                        }
+                    ],
+        "total_ms":  25.411
+    },
+    {
+        "status":  200,
+        "autoload_ms":  0.087,
+        "bootstrap_ms":  1.421,
+        "connect_ms":  5.625,
+        "handle_ms":  9.565,
+        "sql_count":  5,
+        "sql_ms":  5.26,
+        "queries":  [
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  1.11
+                        },
+                        {
+                            "sql":  "select * from \"doctors\" where \"id\" = ? limit 1",
+                            "ms":  0.46
+                        },
+                        {
+                            "sql":  "select * from \"appointment_slots\" where \"doctor_id\" = ? and \"starts_at\" \u003e= ? and \"starts_at\" \u003c ? and \"starts_at\" \u003e ? and not exists (select * from \"appointments\" where \"appointment_slots\".\"id\" = \"appointments\".\"appointment_slot_id\" and \"cancelled_at\" is null) order by \"starts_at\" asc",
+                            "ms":  0.89
+                        },
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  0.33
+                        },
+                        {
+                            "sql":  "insert into \"sessions\" (\"payload\", \"last_activity\", \"user_id\", \"ip_address\", \"user_agent\", \"id\") values (?, ?, ?, ?, ?, ?)",
+                            "ms":  2.47
+                        }
+                    ],
+        "total_ms":  16.698
+    },
+    {
+        "status":  200,
+        "autoload_ms":  0.081,
+        "bootstrap_ms":  1.281,
+        "connect_ms":  5.632,
+        "handle_ms":  9.223,
+        "sql_count":  5,
+        "sql_ms":  5.13,
+        "queries":  [
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  1.03
+                        },
+                        {
+                            "sql":  "select * from \"doctors\" where \"id\" = ? limit 1",
+                            "ms":  0.48
+                        },
+                        {
+                            "sql":  "select * from \"appointment_slots\" where \"doctor_id\" = ? and \"starts_at\" \u003e= ? and \"starts_at\" \u003c ? and \"starts_at\" \u003e ? and not exists (select * from \"appointments\" where \"appointment_slots\".\"id\" = \"appointments\".\"appointment_slot_id\" and \"cancelled_at\" is null) order by \"starts_at\" asc",
+                            "ms":  0.88
+                        },
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  0.33
+                        },
+                        {
+                            "sql":  "insert into \"sessions\" (\"payload\", \"last_activity\", \"user_id\", \"ip_address\", \"user_agent\", \"id\") values (?, ?, ?, ?, ?, ?)",
+                            "ms":  2.41
+                        }
+                    ],
+        "total_ms":  16.218
+    },
+    {
+        "status":  200,
+        "autoload_ms":  0.08,
+        "bootstrap_ms":  1.401,
+        "connect_ms":  5.646,
+        "handle_ms":  10.032,
+        "sql_count":  5,
+        "sql_ms":  5.76,
+        "queries":  [
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  1.01
+                        },
+                        {
+                            "sql":  "select * from \"doctors\" where \"id\" = ? limit 1",
+                            "ms":  0.49
+                        },
+                        {
+                            "sql":  "select * from \"appointment_slots\" where \"doctor_id\" = ? and \"starts_at\" \u003e= ? and \"starts_at\" \u003c ? and \"starts_at\" \u003e ? and not exists (select * from \"appointments\" where \"appointment_slots\".\"id\" = \"appointments\".\"appointment_slot_id\" and \"cancelled_at\" is null) order by \"starts_at\" asc",
+                            "ms":  1.04
+                        },
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  0.38
+                        },
+                        {
+                            "sql":  "insert into \"sessions\" (\"payload\", \"last_activity\", \"user_id\", \"ip_address\", \"user_agent\", \"id\") values (?, ?, ?, ?, ?, ?)",
+                            "ms":  2.84
+                        }
+                    ],
+        "total_ms":  17.16
+    },
+    {
+        "status":  200,
+        "autoload_ms":  0.083,
+        "bootstrap_ms":  1.21,
+        "connect_ms":  5.515,
+        "handle_ms":  9.282,
+        "sql_count":  5,
+        "sql_ms":  5.17,
+        "queries":  [
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  1
+                        },
+                        {
+                            "sql":  "select * from \"doctors\" where \"id\" = ? limit 1",
+                            "ms":  0.45
+                        },
+                        {
+                            "sql":  "select * from \"appointment_slots\" where \"doctor_id\" = ? and \"starts_at\" \u003e= ? and \"starts_at\" \u003c ? and \"starts_at\" \u003e ? and not exists (select * from \"appointments\" where \"appointment_slots\".\"id\" = \"appointments\".\"appointment_slot_id\" and \"cancelled_at\" is null) order by \"starts_at\" asc",
+                            "ms":  0.89
+                        },
+                        {
+                            "sql":  "select * from \"sessions\" where \"id\" = ? limit 1",
+                            "ms":  0.33
+                        },
+                        {
+                            "sql":  "insert into \"sessions\" (\"payload\", \"last_activity\", \"user_id\", \"ip_address\", \"user_agent\", \"id\") values (?, ?, ?, ?, ?, ?)",
+                            "ms":  2.5
+                        }
+                    ],
+        "total_ms":  16.09
+    }
+]
