@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\CancelAppointment;
 use App\Models\Appointment;
 use App\Models\AppointmentSlot;
 use App\Notifications\AppointmentCancelledNotification;
@@ -9,8 +10,6 @@ use App\Rules\AppointmentCancellationRule;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 class MyAppointmentController extends Controller
@@ -58,40 +57,19 @@ class MyAppointmentController extends Controller
         ]);
     }
 
-    public function cancel(
-        Request $request,
-        Appointment $appointment,
-        AppointmentCancellationRule $rule,
-    ): RedirectResponse {
+    public function cancel(Request $request, Appointment $appointment, CancelAppointment $action): RedirectResponse
+    {
         abort_unless(
             (int) $appointment->user_id === (int) $request->user()->id,
             403,
         );
 
-        DB::transaction(function () use ($appointment, $rule): void {
-            $slot = AppointmentSlot::query()
-                ->lockForUpdate()
-                ->findOrFail($appointment->appointment_slot_id);
+        abort_unless(
+            (int) $appointment->user_id === (int) $request->user()->id,
+            403,
+        );
 
-            $lockedAppointment = Appointment::query()
-                ->lockForUpdate()
-                ->findOrFail($appointment->id);
-
-            $error = $rule->error(
-                $lockedAppointment->cancelled_at,
-                $slot->starts_at,
-                now(),
-            );
-
-            if ($error !== null) {
-                throw ValidationException::withMessages([
-                    'appointment' => $error,
-                ]);
-            }
-
-            $lockedAppointment->cancelled_at = now()->toImmutable();
-            $lockedAppointment->save();
-        });
+        $action->handle($appointment);
 
         $appointment->refresh()->load('slot.doctor');
 
