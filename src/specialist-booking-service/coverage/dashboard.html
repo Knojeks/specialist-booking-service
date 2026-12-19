@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <title>Dashboard for D:\specialist-booking-service\src\specialist-booking-service\app</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="_css/bootstrap.min.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/billboard.min.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/style.css?v=12.5.8" rel="stylesheet" type="text/css">
+  <link href="_css/custom.css" rel="stylesheet" type="text/css">
+ </head>
+ <body>
+  <header>
+   <div class="container-fluid">
+    <div class="row">
+     <div class="col-md-12">
+      <nav aria-label="breadcrumb">
+       <ol class="breadcrumb">
+         <li class="breadcrumb-item"><a href="index.html">D:\specialist-booking-service\src\specialist-booking-service\app</a></li>
+         <li class="breadcrumb-item active">(Dashboard)</li>
+
+       </ol>
+      </nav>
+     </div>
+    </div>
+   </div>
+  </header>
+  <div class="container-fluid">
+   <div class="row">
+    <div class="col-md-12">
+     <h2>Classes</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="classesCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="classComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/DoctorController.php.html#8">App\Http\Controllers\DoctorController</a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/AppointmentCancelledNotification.php.html#9">App\Notifications\AppointmentCancelledNotification</a></td><td class="text-right">13%</td></tr>
+       <tr><td><a href="Notifications/WelcomeNotification.php.html#8">App\Notifications\WelcomeNotification</a></td><td class="text-right">14%</td></tr>
+       <tr><td><a href="Notifications/AppointmentBookedNotification.php.html#9">App\Notifications\AppointmentBookedNotification</a></td><td class="text-right">15%</td></tr>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#16">App\Http\Controllers\AppointmentController</a></td><td class="text-right">58%</td></tr>
+       <tr><td><a href="Http/Controllers/MyAppointmentController.php.html#15">App\Http\Controllers\MyAppointmentController</a></td><td class="text-right">75%</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#14">App\Http\Controllers\AuthController</a></td><td class="text-right">84%</td></tr>
+       <tr><td><a href="Models/Appointment.php.html#12">App\Models\Appointment</a></td><td class="text-right">87%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Class</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#16">App\Http\Controllers\AppointmentController</a></td><td class="text-right">58.9%</td><td class="text-right">6</td><td class="text-right">8</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#14">App\Http\Controllers\AuthController</a></td><td class="text-right">84.6%</td><td class="text-right">7</td><td class="text-right">7</td></tr>
+       <tr><td><a href="Http/Controllers/MyAppointmentController.php.html#15">App\Http\Controllers\MyAppointmentController</a></td><td class="text-right">75.5%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-12">
+     <h2 style="margin-top: 3rem;">Methods</h2>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3>Coverage Distribution</h3>
+     <div id="methodsCoverageDistribution" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3>Complexity</h3>
+     <div id="methodComplexity" style="height: 300px;">
+       <svg></svg>
+     </div>
+    </div>
+   </div>
+   <div class="row">
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Insufficient Coverage</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#18"><abbr title="App\Http\Controllers\AppointmentController::create">create</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#16"><abbr title="App\Http\Controllers\AuthController::showRegister">showRegister</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#67"><abbr title="App\Http\Controllers\AuthController::showLogin">showLogin</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/DoctorController.php.html#10"><abbr title="App\Http\Controllers\DoctorController::index">index</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Models/Appointment.php.html#30"><abbr title="App\Models\Appointment::user">user</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/AppointmentBookedNotification.php.html#20"><abbr title="App\Notifications\AppointmentBookedNotification::toMail">toMail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/AppointmentCancelledNotification.php.html#20"><abbr title="App\Notifications\AppointmentCancelledNotification::toMail">toMail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Notifications/WelcomeNotification.php.html#15"><abbr title="App\Notifications\WelcomeNotification::toMail">toMail</abbr></a></td><td class="text-right">0%</td></tr>
+       <tr><td><a href="Http/Controllers/MyAppointmentController.php.html#38"><abbr title="App\Http\Controllers\MyAppointmentController::show">show</abbr></a></td><td class="text-right">30%</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#21"><abbr title="App\Http\Controllers\AuthController::register">register</abbr></a></td><td class="text-right">82%</td></tr>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#42"><abbr title="App\Http\Controllers\AppointmentController::store">store</abbr></a></td><td class="text-right">84%</td></tr>
+       <tr><td><a href="Http/Controllers/MyAppointmentController.php.html#60"><abbr title="App\Http\Controllers\MyAppointmentController::cancel">cancel</abbr></a></td><td class="text-right">85%</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+    <div class="col-md-6">
+     <h3 style="margin-top: 2rem;">Project Risks</h3>
+     <div class="scrollbox">
+      <table class="table">
+       <thead>
+        <tr>
+         <th>Method</th>
+         <th class="text-right">Coverage</th>
+         <th class="text-right">Complexity</th>
+         <th class="text-right"><abbr title="Change Risk Anti-Patterns (CRAP) Index">CRAP</abbr></th>
+        </tr>
+       </thead>
+       <tbody>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#18"><abbr title="App\Http\Controllers\AppointmentController::create">create</abbr></a></td><td class="text-right">0.0%</td><td class="text-right">2</td><td class="text-right">6</td></tr>
+       <tr><td><a href="Http/Controllers/AppointmentController.php.html#42"><abbr title="App\Http\Controllers\AppointmentController::store">store</abbr></a></td><td class="text-right">84.6%</td><td class="text-right">4</td><td class="text-right">4</td></tr>
+       <tr><td><a href="Http/Controllers/AuthController.php.html#21"><abbr title="App\Http\Controllers\AuthController::register">register</abbr></a></td><td class="text-right">82.4%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+       <tr><td><a href="Http/Controllers/MyAppointmentController.php.html#60"><abbr title="App\Http\Controllers\MyAppointmentController::cancel">cancel</abbr></a></td><td class="text-right">85.0%</td><td class="text-right">2</td><td class="text-right">2</td></tr>
+
+       </tbody>
+      </table>
+     </div>
+    </div>
+   </div>
+   <footer>
+    <hr/>
+    <p>
+     <small>Generated by <a href="https://github.com/sebastianbergmann/php-code-coverage" target="_top">php-code-coverage 12.5.8</a> using <a href="https://www.php.net/" target="_top">PHP 8.3.0</a> and <a href="https://phpunit.de/">PHPUnit 12.5.40</a> at Sat Dec 19 9:06:24 UTC 2026.</small>
+    </p>
+   </footer>
+  </div>
+  <script src="_js/billboard.pkgd.min.js?v=12.5.8" type="text/javascript"></script>
+  <script type="application/json" id="complexity_class">[[0,1,"Http\/Controllers\/DoctorController.php.html#8","App\\Http\\Controllers\\DoctorController","2"],[13.333333333333334,3,"Notifications\/AppointmentCancelledNotification.php.html#9","App\\Notifications\\AppointmentCancelledNotification","8.86"],[14.285714285714285,2,"Notifications\/WelcomeNotification.php.html#8","App\\Notifications\\WelcomeNotification","4.52"],[15.384615384615385,3,"Notifications\/AppointmentBookedNotification.php.html#9","App\\Notifications\\AppointmentBookedNotification","8.45"],[58.92857142857143,6,"Http\/Controllers\/AppointmentController.php.html#16","App\\Http\\Controllers\\AppointmentController","8.49"],[75.51020408163265,4,"Http\/Controllers\/MyAppointmentController.php.html#15","App\\Http\\Controllers\\MyAppointmentController","4.24"],[84.61538461538461,7,"Http\/Controllers\/AuthController.php.html#14","App\\Http\\Controllers\\AuthController","7.18"],[87.5,3,"Models\/Appointment.php.html#12","App\\Models\\Appointment","3.02"],[100,3,"Actions\/CancelAppointment.php.html#11","App\\Actions\\CancelAppointment","3"],[100,4,"Http\/Controllers\/Admin\/AppointmentSlotController.php.html#15","App\\Http\\Controllers\\Admin\\AppointmentSlotController","4"],[100,0,"Http\/Controllers\/Controller.php.html#5","App\\Http\\Controllers\\Controller","0"],[100,1,"Http\/Controllers\/DoctorScheduleController.php.html#12","App\\Http\\Controllers\\DoctorScheduleController","1"],[100,1,"Http\/Middleware\/EnsureUserIsAdmin.php.html#9","App\\Http\\Middleware\\EnsureUserIsAdmin","1"],[100,3,"Models\/AppointmentSlot.php.html#14","App\\Models\\AppointmentSlot","3"],[100,0,"Models\/Doctor.php.html#7","App\\Models\\Doctor","0"],[100,1,"Models\/User.php.html#13","App\\Models\\User","1"],[100,2,"Providers\/AppServiceProvider.php.html#7","App\\Providers\\AppServiceProvider","2"],[100,3,"Rules\/AppointmentCancellationRule.php.html#7","App\\Rules\\AppointmentCancellationRule","3"],[100,3,"Rules\/SlotAvailabilityRule.php.html#7","App\\Rules\\SlotAvailabilityRule","3"]]</script>
+  <script type="application/json" id="complexity_method">[[0,2,"Http\/Controllers\/AppointmentController.php.html#18","App\\Http\\Controllers\\AppointmentController::create","6"],[0,1,"Http\/Controllers\/AuthController.php.html#16","App\\Http\\Controllers\\AuthController::showRegister","2"],[0,1,"Http\/Controllers\/AuthController.php.html#67","App\\Http\\Controllers\\AuthController::showLogin","2"],[0,1,"Http\/Controllers\/DoctorController.php.html#10","App\\Http\\Controllers\\DoctorController::index","2"],[0,1,"Models\/Appointment.php.html#30","App\\Models\\Appointment::user","2"],[0,1,"Notifications\/AppointmentBookedNotification.php.html#20","App\\Notifications\\AppointmentBookedNotification::toMail","2"],[0,1,"Notifications\/AppointmentCancelledNotification.php.html#20","App\\Notifications\\AppointmentCancelledNotification::toMail","2"],[0,1,"Notifications\/WelcomeNotification.php.html#15","App\\Notifications\\WelcomeNotification::toMail","2"],[30.76923076923077,1,"Http\/Controllers\/MyAppointmentController.php.html#38","App\\Http\\Controllers\\MyAppointmentController::show","1.33"],[82.35294117647058,2,"Http\/Controllers\/AuthController.php.html#21","App\\Http\\Controllers\\AuthController::register","2.02"],[84.61538461538461,4,"Http\/Controllers\/AppointmentController.php.html#42","App\\Http\\Controllers\\AppointmentController::store","4.06"],[85,2,"Http\/Controllers\/MyAppointmentController.php.html#60","App\\Http\\Controllers\\MyAppointmentController::cancel","2.01"],[100,1,"Actions\/CancelAppointment.php.html#13","App\\Actions\\CancelAppointment::__construct","1"],[100,2,"Actions\/CancelAppointment.php.html#17","App\\Actions\\CancelAppointment::handle","2"],[100,1,"Http\/Controllers\/Admin\/AppointmentSlotController.php.html#17","App\\Http\\Controllers\\Admin\\AppointmentSlotController::create","1"],[100,3,"Http\/Controllers\/Admin\/AppointmentSlotController.php.html#24","App\\Http\\Controllers\\Admin\\AppointmentSlotController::store","3"],[100,2,"Http\/Controllers\/AuthController.php.html#72","App\\Http\\Controllers\\AuthController::login","2"],[100,1,"Http\/Controllers\/AuthController.php.html#92","App\\Http\\Controllers\\AuthController::logout","1"],[100,1,"Http\/Controllers\/DoctorScheduleController.php.html#14","App\\Http\\Controllers\\DoctorScheduleController::show","1"],[100,1,"Http\/Controllers\/MyAppointmentController.php.html#17","App\\Http\\Controllers\\MyAppointmentController::index","1"],[100,1,"Http\/Middleware\/EnsureUserIsAdmin.php.html#11","App\\Http\\Middleware\\EnsureUserIsAdmin::handle","1"],[100,1,"Models\/Appointment.php.html#23","App\\Models\\Appointment::casts","1"],[100,1,"Models\/Appointment.php.html#38","App\\Models\\Appointment::slot","1"],[100,1,"Models\/AppointmentSlot.php.html#25","App\\Models\\AppointmentSlot::casts","1"],[100,1,"Models\/AppointmentSlot.php.html#36","App\\Models\\AppointmentSlot::doctor","1"],[100,1,"Models\/AppointmentSlot.php.html#41","App\\Models\\AppointmentSlot::appointments","1"],[100,1,"Models\/User.php.html#25","App\\Models\\User::casts","1"],[100,1,"Notifications\/AppointmentBookedNotification.php.html#11","App\\Notifications\\AppointmentBookedNotification::__construct","1"],[100,1,"Notifications\/AppointmentBookedNotification.php.html#15","App\\Notifications\\AppointmentBookedNotification::via","1"],[100,1,"Notifications\/AppointmentCancelledNotification.php.html#11","App\\Notifications\\AppointmentCancelledNotification::__construct","1"],[100,1,"Notifications\/AppointmentCancelledNotification.php.html#15","App\\Notifications\\AppointmentCancelledNotification::via","1"],[100,1,"Notifications\/WelcomeNotification.php.html#10","App\\Notifications\\WelcomeNotification::via","1"],[100,1,"Providers\/AppServiceProvider.php.html#12","App\\Providers\\AppServiceProvider::register","1"],[100,1,"Providers\/AppServiceProvider.php.html#20","App\\Providers\\AppServiceProvider::boot","1"],[100,3,"Rules\/AppointmentCancellationRule.php.html#9","App\\Rules\\AppointmentCancellationRule::error","3"],[100,3,"Rules\/SlotAvailabilityRule.php.html#9","App\\Rules\\SlotAvailabilityRule::error","3"]]</script>
+  <script type="text/javascript" defer>
+  const barLabels = [
+    '0%',
+    '0-10%',
+    '10-20%',
+    '20-30%',
+    '30-40%',
+    '40-50%',
+    '50-60%',
+    '60-70%',
+    '70-80%',
+    '80-90%',
+    '90-100%',
+    '100%'
+  ];
+  const barConfig = (name, fullName, values) => ({
+    axis: {
+      x: {
+        type: "category",
+        categories: barLabels,
+      },
+      y: {
+        label: {
+          text: `#${name}`,
+          position: 'outer-top',
+        },
+      },
+    },
+    bindto: `#${name}CoverageDistribution`,
+    data: {
+      columns: [
+        [fullName].concat(values),
+      ],
+      colors: {
+        [fullName]: "rgba(69, 114, 167, 0.75)",
+      },
+      type: "bar",
+    },
+    bar: {
+      width: {
+        ratio: 0.9,
+      },
+    },
+    grid: {
+      focus: {
+        show: false,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">Coverage ${barLabels[data[0].x]}</th></tr>
+            <tr><td class="value">${data[0].value} ${name}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  bb.generate(
+    barConfig('classes', "Class Coverage", [1,0,3,0,0,0,1,0,1,2,0,11])
+  );
+  bb.generate(
+    barConfig('methods', "Method Coverage", [8,0,0,0,1,0,0,0,0,3,0,24])
+  );
+
+  const scatterConfig = (name, complexityData) => ({
+    axis: {
+      x: {
+        label: {
+          text: 'Code Coverage (in percent)',
+          position: 'outer-right',
+        },
+        tick: {
+          values: [0, 20, 40, 60, 80, 100],
+        },
+      },
+      y: {
+        label: {
+          text: 'Cyclomatic Complexity',
+          position: 'outer-top',
+        },
+        min: 0,
+        padding: {
+          bottom: 0,
+          top: 5,
+        },
+      },
+    },
+    bindto: `#${name}Complexity`,
+    data: {
+      columns: [
+        ["complexity_x"].concat(complexityData.map(d => d[0])),
+        ["complexity"].concat(complexityData.map(d => d[1])),
+      ],
+      onclick: function(data, element) {
+        window.location = complexityData[data.index][2];
+      },
+      type: "scatter",
+      xs: {
+        "complexity": "complexity_x",
+      },
+    },
+    grid: {
+      focus: {
+        show: true,
+        y: true,
+      },
+      x: {
+        show: true,
+      },
+      y: {
+        show: true,
+      },
+    },
+    legend: {
+      show: false,
+    },
+    tooltip: {
+      contents: function (data) {
+        const coverage = Math.round(data[0].x);
+        const complexity = data[0].value;
+        const targetName = complexityData[data[0].index][3];
+        const crap = complexityData[data[0].index][4];
+        return `<table class="bb-tooltip"><tbody>
+            <tr><th colspan="2">${targetName}</th></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Coverage</td><td class="name">${coverage}%</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Complexity</td><td class="value">${complexity}</td></tr>
+            <tr class="bb-tooltip-name-complexity"><td>Crap</td><td class="value">${crap}</td></tr>
+          </tbody></table>`;
+      },
+      grouped: false,
+    },
+  });
+  const classComplexityData = JSON.parse(document.getElementById('complexity_class').textContent);
+  bb.generate(
+    scatterConfig("class", classComplexityData)
+  );
+  const methodComplexityData = JSON.parse(document.getElementById('complexity_method').textContent);
+  bb.generate(
+    scatterConfig("method", methodComplexityData),
+  );
+  </script>
+ </body>
+</html>
