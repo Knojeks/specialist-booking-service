@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Записи к врачам12')
+@section('title', 'Записи к врачам')
 
 @section('content')
     <section class="card" aria-labelledby="home-title">
