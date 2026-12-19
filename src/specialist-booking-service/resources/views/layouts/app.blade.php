@@ -11,7 +11,7 @@
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="{{ url('/') }}">
-            Запись к врачу
+            Записи к врачам
         </a>
 
         <nav class="header-nav" aria-label="Главная навигация">
