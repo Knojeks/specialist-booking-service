@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Записи к врачам')</title>
+    <title>@yield('title', 'Запись к врачузаголовок')</title>
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
@@ -11,7 +11,7 @@
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="{{ url('/') }}">
-            Записи к врачам
+            Запись к врачузначок
         </a>
 
         <nav class="header-nav" aria-label="Главная навигация">
