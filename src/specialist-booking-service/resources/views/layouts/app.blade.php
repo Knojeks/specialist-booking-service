@@ -11,7 +11,7 @@
 <header class="site-header">
     <div class="header-inner">
         <a class="brand" href="{{ url('/') }}">
-            Поликлиника у дома
+            Поликлиника в доме
         </a>
 
         <nav class="header-nav" aria-label="Главная навигация">
